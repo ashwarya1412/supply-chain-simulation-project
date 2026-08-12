@@ -13,11 +13,26 @@ analytics dashboard with an accompanying decision-making framework.
 
 **[supply-chain-simulation-project-e8gi4ss3quujgh2v6fqhzp.streamlit.app](https://supply-chain-simulation-project-e8gi4ss3quujgh2v6fqhzp.streamlit.app/)**
 
+The app opens directly into the **Live Control Tower** — filterable KPIs, ABC-XYZ
+inventory analysis, and delivery trend charts on real transaction data. Use the
+sidebar to switch to **📖 Operations Manual & Decision Guide** for the full
+methodology write-up, key findings, and the strategic decision-making framework
+behind each KPI.
+
+## Screenshots
+
+| Live Control Tower | Operations Manual |
+|---|---|
+| ![Live Control Tower](assets/screenshot-control-tower.png) | ![Operations Manual](assets/screenshot-operations-manual.png) |
+
 ## Features
 
 - **Live Control Tower** — filterable KPIs (late delivery risk, OTIF compliance,
   financial leakage exposure) across order status, department, shipping mode,
   region, and customer segment
+- **Delivery & OTIF Trend** — monthly trend of late delivery risk and OTIF
+  compliance over the full order history, to see whether fulfillment
+  performance is improving, worsening, or stable
 - **ABC-XYZ Inventory Matrix** — Pareto revenue classification (ABC) combined with
   demand-variability classification (XYZ) based on coefficient of variation of
   weekly order quantity per product
@@ -53,6 +68,9 @@ supply-chain-simulation-project/
 │   └── DataCoSupplyChainDataset.csv   # Source dataset
 ├── database/
 │   └── inventory_engine.db            # Generated SQLite DB (built automatically at runtime)
+├── assets/
+│   ├── screenshot-control-tower.png
+│   └── screenshot-operations-manual.png
 ├── .gitignore
 ├── README.md
 └── requirements.txt
