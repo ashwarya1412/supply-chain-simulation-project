@@ -1,0 +1,12 @@
+# Generated database (rebuilt automatically from data/ on first run — see app.py)
+database/*.db
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# OS/editor clutter
+.DS_Store
+.vscode/
