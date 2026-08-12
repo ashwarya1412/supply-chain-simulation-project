@@ -87,6 +87,15 @@ Computed on the full DataCo transaction network (180,519 orders):
 - Demand variability skews heavily toward **Class Z** (91 of 118 products) —
   most products in this network have volatile, hard-to-predict week-to-week demand
 
+## Related Projects
+
+**[DataCo Tableau Analytics Suite](https://github.com/ashwarya1412/dataco-tableau-analytics-suite)** —
+the same DataCo dataset analyzed via Tableau instead of Python/Streamlit, covering
+Same-Day Shipping SLA compliance and category-level fraud exposure. Metrics between
+the two projects aren't directly comparable line-for-line — this dashboard reports
+overall OTIF and network-wide late delivery risk, while the Tableau suite reports a
+narrower Same-Day Shipping subset and product-category breakdowns.
+
 ## Author
 
 **Aishwarya Srivastava**
