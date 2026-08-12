@@ -511,8 +511,9 @@ else:
   st.markdown("---")
 
   # 5. Middle Tier: Interactive Analytics Tabs
-  tab_abc, tab1, tab2, tab3, tab4 = st.tabs([
+  tab_abc, tab_trend, tab1, tab2, tab3, tab4 = st.tabs([
       "📊 ABC-XYZ Matrix Analysis",
+      "📈 Delivery & OTIF Trend",
       "🚚 SLA Lead Times & Carrier Risk",
       "⚠️ Lifecycle & Financial Leakage",
       "📦 Department Revenue Performance",
@@ -559,6 +560,56 @@ else:
       st.dataframe(matrix_table, use_container_width=True)
     else:
       st.info("ABC-XYZ classification column not detected.")
+
+  with tab_trend:
+    st.subheader("Late Delivery Risk & OTIF Compliance Trend (Monthly)")
+    st.markdown(
+        "Tracking fulfillment reliability over time — is performance"
+        " improving, worsening, or stable across the order history?"
+    )
+    if (
+        "order_dt" in df_filtered.columns
+        and "Late_delivery_risk" in df_filtered.columns
+        and "Order Status" in df_filtered.columns
+    ):
+      df_trend = df_filtered.copy()
+      df_trend["order_dt"] = pd.to_datetime(df_trend["order_dt"], errors="coerce")
+      df_trend = df_trend.dropna(subset=["order_dt"])
+
+      if df_trend.empty:
+        st.info("No valid order dates in the current filtered selection.")
+      else:
+        df_trend["order_month"] = df_trend["order_dt"].dt.to_period("M").astype(str)
+
+        def _monthly_kpis(group):
+          n = len(group)
+          late_risk_pct = (group["Late_delivery_risk"].sum() / n) * 100 if n else 0.0
+          otif_n = len(
+              group[
+                  (group["Late_delivery_risk"] == 0)
+                  & (
+                      ~group["Order Status"]
+                      .astype(str)
+                      .str.upper()
+                      .isin(["CANCELED", "SUSPECTED_FRAUD", "PENDING"])
+                  )
+              ]
+          )
+          otif_pct = (otif_n / n) * 100 if n else 0.0
+          return pd.Series({
+              "Late Delivery Risk %": late_risk_pct,
+              "OTIF %": otif_pct,
+          })
+
+        monthly = (
+            df_trend.groupby("order_month")
+            .apply(_monthly_kpis)
+            .reset_index()
+            .sort_values("order_month")
+        )
+        st.line_chart(monthly.set_index("order_month")[["Late Delivery Risk %", "OTIF %"]])
+    else:
+      st.info("Order date column not available for trend analysis.")
 
   with tab1:
     st.subheader("Actual Lead Time Distribution (Days)")
