@@ -9,6 +9,10 @@ Built as a portfolio project to demonstrate end-to-end ownership: from raw
 transaction data → data cleaning & classification logic → an executive-facing
 analytics dashboard with an accompanying decision-making framework.
 
+## 🚀 Live Demo
+
+**[supply-chain-simulation-project-e8gi4ss3quujgh2v6fqhzp.streamlit.app](https://supply-chain-simulation-project-e8gi4ss3quujgh2v6fqhzp.streamlit.app/)**
+
 ## Features
 
 - **Live Control Tower** — filterable KPIs (late delivery risk, OTIF compliance,
