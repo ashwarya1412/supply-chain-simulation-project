@@ -122,14 +122,15 @@ st.markdown(
 )
 
 # 2. Database Connection & Caching
-DB_PATH = os.path.join("database", "inventory_engine.db")
-CSV_PATH = os.path.join("data", "DataCoSupplyChainDataset.csv")
+ROOT_DIR = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+DB_PATH = os.path.join(ROOT_DIR, "database", "inventory_engine.db")
+CSV_PATH = os.path.join(ROOT_DIR, "data", "DataCoSupplyChainDataset.csv")
 
 # The SQLite DB is a large generated artifact (~100MB+) and isn't committed to
 # the repo. If it's missing but the source CSV is present (e.g. on a fresh
 # clone or a Streamlit Cloud deploy), build it automatically on first run.
 if not os.path.exists(DB_PATH) and os.path.exists(CSV_PATH):
-  scripts_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts")
+  scripts_dir = os.path.join(ROOT_DIR, "scripts")
   sys.path.append(scripts_dir)
   from load_data import process_and_classify_inventory
 
@@ -138,16 +139,18 @@ if not os.path.exists(DB_PATH) and os.path.exists(CSV_PATH):
 
 
 @st.cache_data
-def load_data_from_sqlite():
-  if not os.path.exists(DB_PATH):
-    return None
-  conn = sqlite3.connect(DB_PATH)
+def load_data_from_sqlite(db_path: str, db_mtime: float):
+  conn = sqlite3.connect(db_path)
   df = pd.read_sql("SELECT * FROM supply_chain_transactions", conn)
   conn.close()
   return df
 
 
-df_transactions = load_data_from_sqlite()
+df_transactions = (
+    load_data_from_sqlite(DB_PATH, os.path.getmtime(DB_PATH))
+    if os.path.exists(DB_PATH)
+    else None
+)
 
 # --- SIDEBAR NAVIGATION (ISOLATION CONTROL) ---
 st.sidebar.title("🧭 Navigation")
